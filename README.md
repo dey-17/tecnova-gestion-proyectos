@@ -54,6 +54,28 @@ Para compilar sin iniciar: `./INICIAR.ps1 -SoloCompilar`. Para otros puertos:
 
 El lanzador configura la URL de la API en MVC y crea configuraciones locales independientes de IIS Express en `.local/`. Esta carpeta, los logs y los binarios no se publican. Cambiar de carpeta o puerto no cambia la base: dos copias conectadas a `TecnovaProyectos` en la misma instancia utilizan los mismos datos.
 
+## Iniciar la aplicación y la API por separado
+
+Abra la carpeta que contiene Tecnova.Proyectos.sln en VS Code. Todas las terminales deben estar ubicadas en esa carpeta, no en su carpeta superior. Después de preparar SQL con CONFIGURAR.ps1, ejecute una vez .\INICIAR.ps1 con los puertos predeterminados y espere a que indique las direcciones. Esto compila y genera los archivos .local de IIS Express, que no se incluyen en el ZIP. Detenga esa ejecución con Ctrl+C antes de iniciar por separado.
+
+### 1. Aplicación web: primera terminal
+
+```powershell
+& "$env:ProgramFiles\IIS Express\iisexpress.exe" "/config:$PWD\.local\Tecnova.Proyectos.Web.config" "/site:Tecnova.Proyectos.Web" /systray:false
+```
+
+Dirección: http://localhost:51850/
+
+### 2. API: segunda terminal
+
+```powershell
+& "$env:ProgramFiles\IIS Express\iisexpress.exe" "/config:$PWD\.local\Tecnova.Proyectos.Api.config" "/site:Tecnova.Proyectos.Api" /systray:false
+```
+
+Dirección: http://localhost:51851/api/estado
+
+Mantenga ambas terminales abiertas. Sin la API puede mostrarse el formulario de acceso, pero no se pueden validar las credenciales ni operar con los datos. Con la API encendida, vuelva al formulario e ingrese con una cuenta de demostración. Para detener, presione Ctrl+C en cada terminal. No ejecute INICIAR.ps1 simultáneamente: iniciaría ambas aplicaciones otra vez y los puertos estarían ocupados. Estas direcciones corresponden a los puertos predeterminados 51850 y 51851.
+
 ## Accesos de demostración
 
 Son cuentas públicas para la evaluación local. La base nueva comienza sin proyectos ni tareas para permitir probar el registro completo.
